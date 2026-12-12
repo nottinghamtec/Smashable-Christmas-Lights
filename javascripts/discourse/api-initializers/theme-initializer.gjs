@@ -110,6 +110,10 @@ export default apiInitializer("1.8.0", () => {
       bulb.className = `xmas-bulb ${colorClass}`;
       bulb.style.left = `${i * spacing + 15}px`;
 
+      bulb.style.left = `${i * spacing + 15}px`;
+      bulb.style.animationDelay = `${(Math.random() * 2).toFixed(2)}s`;
+      bulb.style.animationDuration = `${(1.4 + Math.random() * 1.2).toFixed(2)}s`;
+
       let armed = false;
       setTimeout(() => {
         armed = true;

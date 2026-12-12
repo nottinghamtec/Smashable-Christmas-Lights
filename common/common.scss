@@ -30,6 +30,7 @@
   border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
   cursor: pointer;
   pointer-events: auto;
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
 }
 
 .xmas-bulb.broken {
@@ -37,6 +38,9 @@
   border-radius: 0 0 3px 3px;
   background: #555 !important;
   box-shadow: none !important;
+  animation: none;
+  opacity: 0.35;
+  filter: none;
 }
 
 .glass-shard {
@@ -52,3 +56,14 @@
 .bulb-green  { background: #2ecc71; box-shadow: 0 2px 12px #2ecc71; }
 .bulb-blue   { background: #3498db; box-shadow: 0 2px 12px #3498db; }
 .bulb-yellow { background: #f1c40f; box-shadow: 0 2px 12px #f1c40f; }
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.75);
+  }
+}
