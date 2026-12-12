@@ -1,0 +1,54 @@
+#xmas-lights-container {
+  position: fixed;
+  top: 48px; /* Increase this value to leave more space below the header */
+  left: 0;
+  width: 100%;
+  height: 45px;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: visible;
+}
+
+#main-outlet {
+  padding-top: 48px; /* Increase to add more space below the bulbs */
+}
+
+.xmas-wire {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #333;
+}
+
+.xmas-bulb {
+  position: absolute;
+  top: 6px;
+  width: 14px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.xmas-bulb.broken {
+  height: 8px;
+  border-radius: 0 0 3px 3px;
+  background: #555 !important;
+  box-shadow: none !important;
+}
+
+.glass-shard {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.bulb-red    { background: #ff3b3b; box-shadow: 0 2px 12px #ff3b3b; }
+.bulb-green  { background: #2ecc71; box-shadow: 0 2px 12px #2ecc71; }
+.bulb-blue   { background: #3498db; box-shadow: 0 2px 12px #3498db; }
+.bulb-yellow { background: #f1c40f; box-shadow: 0 2px 12px #f1c40f; }

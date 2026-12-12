@@ -1,0 +1,34 @@
+<div id="xmas-lights-container" aria-hidden="true">
+  <div class="xmas-wire"></div>
+</div>
+
+<script>
+  (function() {
+    var colors = ["bulb-red", "bulb-green", "bulb-blue", "bulb-yellow"];
+
+    function addBulbs() {
+      var container = document.getElementById("xmas-lights-container");
+      if (!container || container.querySelector(".xmas-bulb")) return;
+
+      var spacing = 42;
+      var count = Math.max(1, Math.floor(window.innerWidth / spacing));
+
+      for (var i = 0; i < count; i++) {
+        var bulb = document.createElement("div");
+        bulb.className = "xmas-bulb " + colors[i % colors.length];
+        bulb.style.left = (i * spacing + 15) + "px";
+        bulb.addEventListener("click", function() {
+          this.classList.add("broken");
+        });
+        container.appendChild(bulb);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", addBulbs);
+    } else {
+      addBulbs();
+    }
+    setTimeout(addBulbs, 500);
+  })();
+</script>

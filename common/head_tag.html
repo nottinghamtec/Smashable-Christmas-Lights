@@ -1,0 +1,30 @@
+<script type="text/discourse-plugin" version="0.8">
+  const colors = ["bulb-red", "bulb-green", "bulb-blue", "bulb-yellow"];
+
+  function renderBulbs() {
+    const container = document.getElementById("xmas-lights-container");
+    if (!container) return;
+    if (container.querySelector(".xmas-bulb")) return;
+
+    const spacing = 42;
+    const count = Math.max(1, Math.floor(window.innerWidth / spacing));
+
+    for (let i = 0; i < count; i++) {
+      const bulb = document.createElement("div");
+      bulb.className = `xmas-bulb ${colors[i % colors.length]}`;
+      bulb.style.left = `${i * spacing + 15}px`;
+      bulb.addEventListener("click", () => bulb.classList.add("broken"));
+      container.appendChild(bulb);
+    }
+  }
+
+  function scheduleRender() {
+    requestAnimationFrame(renderBulbs);
+  }
+
+  scheduleRender();
+  window.addEventListener("load", scheduleRender);
+
+  const observer = new MutationObserver(scheduleRender);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+</script>
