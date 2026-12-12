@@ -33,7 +33,7 @@
   box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
               0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
   animation: xmas-twinkle 1.8s ease-in-out infinite;
-  transition: opacity 0.8s ease-in, filter 0.8s ease-in, box-shadow 0.8s ease-in;
+  transition: opacity 1.8s ease-in, filter 2.3s ease-in, box-shadow 2.8s ease-in;
 }
 
 .xmas-bulb.broken {
