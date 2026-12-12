@@ -30,6 +30,8 @@
   border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
   cursor: pointer;
   pointer-events: auto;
+  box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
+              0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
   animation: xmas-twinkle 1.8s ease-in-out infinite;
 }
 
@@ -52,18 +54,36 @@
   z-index: 10000;
 }
 
-.bulb-red    { background: #ff3b3b; box-shadow: 0 2px 12px #ff3b3b; }
-.bulb-green  { background: #2ecc71; box-shadow: 0 2px 12px #2ecc71; }
-.bulb-blue   { background: #3498db; box-shadow: 0 2px 12px #3498db; }
-.bulb-yellow { background: #f1c40f; box-shadow: 0 2px 12px #f1c40f; }
+.bulb-red {
+  background-color: #ff3b3b;
+  --bulb-glow: rgba(255, 59, 59, 0.75);
+}
+
+.bulb-green {
+  background-color: #2ecc71;
+  --bulb-glow: rgba(46, 204, 113, 0.75);
+}
+
+.bulb-blue {
+  background-color: #3498db;
+  --bulb-glow: rgba(52, 152, 219, 0.75);
+}
+
+.bulb-yellow {
+  background-color: #f1c40f;
+  --bulb-glow: rgba(241, 196, 15, 0.75);
+}
 
 @keyframes xmas-twinkle {
   0%, 100% {
     opacity: 1;
     filter: brightness(1.15);
+    box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
+    0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
   }
   50% {
-    opacity: 0.45;
-    filter: brightness(0.75);
+    opacity: 0.5;
+    filter: brightness(0.8);
+    box-shadow: 0 0 4px 1px var(--bulb-glow, rgba(255, 255, 255, 0.25));
   }
 }
