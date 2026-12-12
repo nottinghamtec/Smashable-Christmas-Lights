@@ -97,6 +97,26 @@ export default apiInitializer("1.8.0", () => {
     }
   }
 
+  function spawnImpactEffects(x, y) {
+    const spark = document.createElement("div");
+    spark.className = "bulb-spark";
+    spark.style.left = `${x}px`;
+    spark.style.top = `${y}px`;
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 220);
+
+    for (let i = 0; i < 2; i++) {
+      const smoke = document.createElement("div");
+      const drift = (Math.random() * 24 - 12).toFixed(1);
+      smoke.className = "bulb-smoke";
+      smoke.style.left = `${x + (i === 0 ? -3 : 3)}px`;
+      smoke.style.top = `${y - 2}px`;
+      smoke.style.setProperty("--smoke-drift", `${drift}px`);
+      document.body.appendChild(smoke);
+      setTimeout(() => smoke.remove(), 900);
+    }
+  }
+
   function addBulbs() {
     const container = document.getElementById("xmas-lights-container");
     if (!container || container.querySelector(".xmas-bulb")) return;
@@ -124,8 +144,11 @@ export default apiInitializer("1.8.0", () => {
         bulb.classList.add("broken");
 
         const rect = bulb.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
         playSmashSound();
-        spawnShards(rect.left + rect.width / 2, rect.top + rect.height / 2, colorClass);
+        spawnImpactEffects(centerX, centerY);
+        spawnShards(centerX, centerY, colorClass);
       }
 
       bulb.addEventListener("click", () => {
