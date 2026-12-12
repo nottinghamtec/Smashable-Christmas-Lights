@@ -139,9 +139,20 @@ export default apiInitializer("1.8.0", () => {
         armed = true;
       }, 250);
 
+      let repairTimer = null;
+
+      function repairBulb() {
+        clearTimeout(repairTimer);
+        repairTimer = null;
+        bulb.classList.remove("broken");
+      }
+
       function smashBulb() {
         if (bulb.classList.contains("broken")) return;
         bulb.classList.add("broken");
+
+        clearTimeout(repairTimer);
+        repairTimer = setTimeout(repairBulb, 30000);
 
         const rect = bulb.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
