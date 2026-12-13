@@ -1,6 +1,6 @@
 import { apiInitializer } from "discourse/lib/api";
 
-export default apiInitializer("1.8.0", () => {
+export default apiInitializer("1.8.0", (api) => {
   const colors = ["bulb-red", "bulb-green", "bulb-blue", "bulb-yellow"];
   const hexMap = {
     "bulb-red": "#ff3b3b",
