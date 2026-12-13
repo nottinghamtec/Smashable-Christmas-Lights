@@ -180,4 +180,5 @@ export default apiInitializer("1.8.0", () => {
   api.onPageChange(() => {
     addBulbs();
     setTimeout(addBulbs, 150);
+  });
 });
